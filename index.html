@@ -404,34 +404,9 @@
             </div>
           </div>
           <div class="quote" data-key="quote"><strong>الهدف:</strong> حضور قوي + نمو مستمر + نتائج قابلة للقياس.<br><span style="color:rgba(243,244,246,.72)">نركز على التخطيط، التنفيذ، والمتابعة بنفس الدقة.</span></div>
-          <div class="artRoll" id="artRoll" hidden aria-live="polite">
-            <div class="artHead"><span class="lbl">📚 أحدث مقالات المكتبة</span><span class="new" id="artNew">جديد</span></div>
-            <a class="artBody" id="artBody" href="/blog/"><h3 id="artT"></h3><p id="artD"></p></a>
-            <div class="artFoot"><a class="btn primary" id="artGo" href="/blog/">اقرأ المقال ←</a><div class="artDots" id="artDots"></div></div>
-          </div>
-          <script>
-          (function(){
-            var box=document.getElementById('artRoll'); if(!box) return;
-            fetch('/blog/articles.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(list){
-              var items=(list||[]).filter(function(a){return a&&a.title&&a.link}).slice(0,6);
-              if(!items.length) return;
-              var i=0, timer, body=document.getElementById('artBody'), dots=document.getElementById('artDots');
-              items.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','مقال '+(k+1));b.onclick=function(){go(k);restart();};dots.appendChild(b);});
-              function clean(t){return String(t).split(' | ')[0].trim();}
-              function paint(){var a=items[i],url='/blog/'+a.link;
-                document.getElementById('artT').textContent=clean(a.title);
-                document.getElementById('artD').textContent=a.desc||'';
-                body.href=url; document.getElementById('artGo').href=url;
-                document.getElementById('artNew').style.visibility=i===0?'visible':'hidden';
-                [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i);});}
-              function go(k){body.classList.add('fade');setTimeout(function(){i=(k+items.length)%items.length;paint();body.classList.remove('fade');},450);}
-              function restart(){clearInterval(timer);timer=setInterval(function(){go(i+1);},6000);}
-              box.addEventListener('mouseenter',function(){clearInterval(timer);});
-              box.addEventListener('mouseleave',restart);
-              paint(); box.hidden=false; restart();
-            }).catch(function(){});
-          })();
-          </script>
+          <section class="artRoll" aria-label="أحدث مقالات المكتبة"><div class="artHead"><h2 class="lbl">📚 أحدث مقالات المكتبة</h2></div><a class="artBody" href="/blog/058-pinterest-for-small-business-website-traffic.html" lang="en" dir="ltr"><h3>Pinterest for Small Business: A Beginner's Guide to Getting Website Traffic</h3><p>A practical guide to Pinterest SEO, keyword-led boards, fresh Pin designs, a realistic posting rhythm, and UTM-tracked website traffic.</p></a>
+<a class="artBody" href="/blog/057-golden-circle-content-strategy-daoline.html"><h3>استراتيجية الدائرة الذهبية في التسويق: من WHY إلى محتوى يبيع</h3><p>دليل عملي لتطبيق Golden Circle في التسويق وكتابة المحتوى: WHY وHOW وWHAT، أمثلة عربية كثيرة، رسومات توضيحية، سكريبتات Reels وقالب جاهز للبراندات.</p></a>
+<a class="artBody" href="/blog/056-blog-traffic-to-lead-magnet.html"><h3>من المقال إلى Lead Magnet: حوّل الزيارات إلى عملاء محتملين</h3><p>خطة عملية لاختيار Lead Magnet مطابق لنية المقال، بناء صفحة ونموذج ومتابعة، وقياس التحويل من المحتوى بدون إزعاج الزائر.</p></a><div class="artFoot"><a class="btn primary" href="/blog/">كل مقالات المكتبة ←</a></div></section>
         </div>
       </div>
       <div class="proof">
