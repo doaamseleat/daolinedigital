@@ -524,6 +524,21 @@
     .mini-about h3{font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:10px;letter-spacing:-.04em}
     .mini-about p{color:var(--muted);font-size:16px;line-height:1.85}
 
+    #articles, #contact { scroll-margin-top: 148px; }
+    .english-contact {
+      margin:56px auto 0;
+      padding:clamp(20px,5vw,40px);
+      border:1px solid var(--border);
+      border-radius:24px;
+      background:var(--surface);
+    }
+    .english-contact h2 { margin-bottom:10px; line-height:1.25; }
+    .english-contact p { color:var(--muted); margin-bottom:14px; max-width:65ch; }
+    .english-contact .nav-btn { white-space:normal; overflow-wrap:anywhere; }
+    .topbar a:focus-visible, .english-contact a:focus-visible {
+      outline:2px solid #ffc5f6; outline-offset:3px;
+    }
+
     .float-widget{position:fixed;bottom:24px;right:24px;z-index:1000;transition:transform .3s ease}
     .float-widget.hidden{transform:translateY(140px)}
 
@@ -614,8 +629,11 @@
     }
 
     @media (max-width:760px){
-      .topbar-inner{align-items:flex-start;flex-direction:column;padding:12px 20px}
-      .resource-banner{top:102px}
+      .topbar, .resource-banner{position:static}
+      .topbar-inner{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}
+      .nav-links{justify-content:flex-start;gap:6px}
+      .nav-links .nav-btn{padding:7px 11px;font-size:.81rem;min-height:40px}
+      #articles, #contact{scroll-margin-top:16px}
       .resource-inner{align-items:flex-start}
       .hero{padding-top:58px}
       .grid-articles{grid-template-columns:1fr}
@@ -638,8 +656,9 @@
         </a>
 
         <nav class="nav-links" aria-label="Main Navigation">
-          <a href="/" class="nav-btn">Back to Home</a>
-          <a href="/blog/" class="nav-btn">Arabic Library</a>
+          <a href="/en/" class="nav-btn" aria-current="page">English Home</a>
+          <a href="#articles" class="nav-btn">English Library</a>
+          <a href="#contact" class="nav-btn">Contact</a>
           <a href="#leads-section" class="nav-btn primary">🎁 Get Free Playbook</a>
         </nav>
       </div>
@@ -778,7 +797,7 @@
     <section class="mini-about">
       <div>
         <h3>About Daoline Digital</h3>
-        <a href="/" class="nav-btn" style="margin-top:10px;">Visit Arabic Website →</a>
+        <a href="/" class="nav-btn" style="margin-top:10px;" lang="ar" hreflang="ar">الموقع بالعربي</a>
       </div>
 
       <div>
@@ -786,6 +805,12 @@
           Daoline Digital is a practical digital marketing studio focused on strategy, content, paid campaigns, and measurable growth. Led by Doaa Seleat, with over 15 years of experience, we help brands build scalable online presence through clear workflows and creative content.
         </p>
       </div>
+    </section>
+
+    <section class="english-contact" id="contact" aria-labelledby="english-contact-title">
+      <h2 id="english-contact-title">Contact Daoline Digital</h2>
+      <p>Have a question about your social media strategy, content, or ads? Tell us what your business does, what you want to improve, and where we can see your current work.</p>
+      <a class="nav-btn primary" href="mailto:info@daolinedigital.com">Email Daoline Digital</a>
     </section>
 
   </main>
