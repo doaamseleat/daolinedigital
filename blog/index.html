@@ -326,6 +326,8 @@ footer {
 
 <label for="library-search" style="display:block;font-weight:800;margin-bottom:8px;">ابحثي في المكتبة</label>
 <input class="library-search" id="library-search" type="search" placeholder="مثال: SEO، إعلانات، محتوى، ذكاء اصطناعي" autocomplete="off">
+<label for="library-language">لغة المقال</label>
+<select id="library-language" aria-controls="articles"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">English</option></select>
 <p class="search-status" id="search-status" aria-live="polite"></p>
 
 <div id="articles">
@@ -386,8 +388,8 @@ footer {
     <a href="/blog/030-content-audit-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
   <article class="card">
-    <h2>السوشيال ميديا قتلت Google: دليل Social SEO 2026 | Daoline Digital</h2>
-    <p class="desc">1 من كل 3 مستخدمين بيدور على المنتجات على TikTok وInstagram قبل Google. دليل شامل يشرح Social SEO وكيف تظهري في نتائج بحث السوشيال ميديا 2026.</p>
+    <h2>دليل Social SEO: إزاي الناس تلاقي محتواك على السوشيال ميديا | Daoline Digital</h2>
+    <p class="desc">خطوات عملية لاختيار كلمات البحث وتحسين فرص ظهور المحتوى على TikTok وInstagram.</p>
     <a href="/blog/019-social-seo-strategy-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
   <article class="card">
@@ -407,7 +409,7 @@ footer {
   </article>
   <article class="card">
     <h2>الـ Community المخفية: ليه الكريتورز بيهربوا من الفيد العام؟ | Daoline Digital</h2>
-    <p class="desc">Discord تجاوز 200 مليون مستخدم والمجتمعات الخاصة نمت 31%. ليه الكريتورز الكبار بيبنوا مجتمعات مخفية — وإزاي تعملي زيهم في 2026؟</p>
+    <p class="desc">ليه الكريتورز الكبار بيبنوا مجتمعات مخفية — وإزاي تعملي زيهم في 2026؟</p>
     <a href="/blog/025-private-social-media-community-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
   <article class="card">
@@ -566,7 +568,7 @@ footer {
     <a href="/blog/011-tiktok-search-seo-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
   <article class="card">
-    <h2>كولاب إنستجرام: الدليل الكامل لبوست مشترك يضاعف الوصول | Daoline Digital</h2>
+    <h2>كولاب إنستجرام: دليل إعداد البوست المشترك وقياس نتائجه | Daoline Digital</h2>
     <p class="desc">دليل Instagram Collab خطوة بخطوة: الفرق عن التاج، اختيار صاحب النشر، دعوة المتعاونين، أفضل الاستخدامات، الأخطاء، القياس، ورسالة جاهزة للكولاب.</p>
     <a href="/blog/048-instagram-collab-complete-guide-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
@@ -731,21 +733,29 @@ loadArticles();
 const searchInput = document.getElementById("library-search");
 const searchStatus = document.getElementById("search-status");
 
+const languageSelect = document.getElementById("library-language");
 function filterArticles() {
+  const language = languageSelect?.value || "";
   const query = (searchInput?.value || "").trim().toLocaleLowerCase("ar");
   const cards = [...document.querySelectorAll("#articles .card")];
   let visible = 0;
 
   cards.forEach(card => {
-    const matches = !query || card.textContent.toLocaleLowerCase("ar").includes(query);
+    const heading = card.querySelector("h2")?.textContent || "";
+    const cardLanguage = /[\u0600-\u06ff]/.test(heading) ? "ar" : "en";
+    card.lang = cardLanguage;
+    card.dir = cardLanguage === "en" ? "ltr" : "rtl";
+    const matches = (!language || language === cardLanguage) && (!query || card.textContent.toLocaleLowerCase("ar").includes(query));
     card.hidden = !matches;
     if (matches) visible += 1;
   });
 
-  searchStatus.textContent = query ? `${visible} مقال مطابق` : "";
+  searchStatus.textContent = (query || language) ? `${visible} مقال مطابق` : "";
 }
 
 searchInput?.addEventListener("input", filterArticles);
+languageSelect?.addEventListener("change", filterArticles);
+filterArticles();
 
 window.addEventListener("scroll", function () {
   const widget = document.getElementById("float-widget");
