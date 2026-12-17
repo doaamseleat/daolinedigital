@@ -116,7 +116,14 @@ h1 {
   border-color: #c013a6;
 }
 
-.search-status { color:#aaa; margin:-12px 0 22px; min-height:1.5em; }
+.library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,15rem);gap:12px;align-items:start;margin:0}
+.library-filters label{display:block;font-weight:800;margin-bottom:6px}
+.library-filters .library-search{margin:0;min-height:48px;padding:10px 14px}
+.library-filters select{color-scheme:dark}
+.library-english-link{display:inline-block;margin:12px 0 0;color:#f7c5e8}
+.search-status{color:#aaa;margin:8px 0 16px;min-height:1.5em}
+#articles .card[hidden]{display:none!important}
+@media(max-width:540px){.library-filters{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 .loading {
   text-align: center;
@@ -319,316 +326,367 @@ footer {
 📚 مقالات عملية + أفكار محتوى + استراتيجيات قابلة للتطبيق
 </div>
 
-<section class="seo-intro" aria-label="عن مكتبة Daoline Digital">
-  <p>مكتبة Daoline Digital مساحة عربية عملية لأصحاب المشروعات والمسوقين وصناع المحتوى. ستجد هنا شروحات تساعدك على بناء استراتيجية محتوى، تحسين ظهور البراند في البحث، قراءة مؤشرات الأداء، وتشخيص حملات السوشيال ميديا قبل زيادة الميزانية.</p>
-  <p>كل مقال يركز على سؤال واضح أو مشكلة حقيقية، ويقدم أمثلة وخطوات قابلة للتطبيق بدل النصائح العامة. ابدأ بالموضوع الأقرب لتحديك الحالي، ثم انتقل إلى المقالات المرتبطة لبناء صورة متكاملة عن المحتوى والإعلانات والنمو الرقمي.</p>
-</section>
-
-<label for="library-search" style="display:block;font-weight:800;margin-bottom:8px;">ابحثي في المكتبة</label>
-<input class="library-search" id="library-search" type="search" placeholder="مثال: SEO، إعلانات، محتوى، ذكاء اصطناعي" autocomplete="off">
-<label for="library-language">لغة المقال</label>
-<select id="library-language" aria-controls="articles"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">English</option></select>
+<div class="library-filters" role="search" aria-label="البحث في مقالات المكتبة">
+  <div>
+    <label for="library-search">ابحثي في المكتبة</label>
+    <input class="library-search" id="library-search" type="search" placeholder="مثال: SEO، إعلانات، محتوى" autocomplete="off" aria-controls="articles">
+  </div>
+  <div>
+    <label for="library-language">لغة المقال</label>
+    <select class="library-search" id="library-language" aria-controls="articles">
+      <option value="">كل اللغات</option>
+      <option value="ar">عربي</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </div>
+</div>
+<a class="library-english-link" lang="en" dir="ltr" href="/en/">Visit the English Library →</a>
 <p class="search-status" id="search-status" aria-live="polite"></p>
 
 <div id="articles">
 <!-- ARTICLES_STATIC_START -->
-  <article class="card">
+  <article class="card" lang="en" dir="ltr">
     <h2>Pinterest for Small Business: A Beginner's Guide to Getting Website Traffic</h2>
     <p class="desc">A practical guide to Pinterest SEO, keyword-led boards, fresh Pin designs, a realistic posting rhythm, and UTM-tracked website traffic.</p>
     <a href="/blog/058-pinterest-for-small-business-website-traffic.html" class="btn">Read the article →</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>استراتيجية الدائرة الذهبية في التسويق: من WHY إلى محتوى يبيع | Daoline Digital</h2>
     <p class="desc">دليل عملي لتطبيق Golden Circle في التسويق وكتابة المحتوى: WHY وHOW وWHAT، أمثلة عربية كثيرة، رسومات توضيحية، سكريبتات Reels وقالب جاهز للبراندات.</p>
     <a href="/blog/057-golden-circle-content-strategy-daoline.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>من المقال إلى Lead Magnet: حوّل الزيارات إلى عملاء محتملين | Daoline Digital</h2>
     <p class="desc">خطة عملية لاختيار Lead Magnet مطابق لنية المقال، بناء صفحة ونموذج ومتابعة، وقياس التحويل من المحتوى بدون إزعاج الزائر.</p>
     <a href="/blog/056-blog-traffic-to-lead-magnet.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>Zero-Click Content: ادّي قيمة كاملة من غير ما تخسر الزيارات | Daoline Digital</h2>
     <p class="desc">كيف تبني محتوى Zero-click يعطي إجابة داخل المنصة ويقود من يريد التعمق إلى الموقع، مع توزيع الأدوار والقياس بدون Clickbait.</p>
     <a href="/blog/055-zero-click-content-strategy.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>LinkedIn SEO في 2026: خلّي خبرتك قابلة للبحث والاقتباس | Daoline Digital</h2>
     <p class="desc">استراتيجية LinkedIn SEO عملية لاختيار الكلمات، تحسين الملف والصفحة، كتابة منشورات مفهومة، وتحويل الخبرة إلى زيارات B2B قابلة للقياس.</p>
     <a href="/blog/054-linkedin-seo-ai-visibility-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>زيارات Direct من أمريكا: جمهور حقيقي أم Bots؟ اقرأ GA4 صح | Daoline Digital</h2>
     <p class="desc">طريقة تحليل الزيارات المباشرة والمدن الأمريكية ومراكز البيانات في GA4، وفصل الإشارة التسويقية عن البوتات والروابط غير الموسومة.</p>
     <a href="/blog/053-direct-traffic-bots-data-centers-ga4.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل UTM: اعرف أي بوست جاب الزيارة والعميل في GA4 | Daoline Digital</h2>
     <p class="desc">طريقة بناء روابط UTM موحدة لحملات السوشيال، تسمية source وmedium وcampaign، اختبار الروابط وقراءة النتائج في GA4 بدون تشتيت البيانات.</p>
     <a href="/blog/052-utm-builder-social-media-ga4.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>خطة الـ 90 يوماً: كيف تسيطر على السوشيال ميديا في 2026 | Daoline Digital</h2>
     <p class="desc">انتقل من النشر العشوائي إلى بناء براند حقيقي. خطة عمل 90 يوماً لزيادة الريتش، بناء الثقة، وتحقيق مبيعات حقيقية في 2026.</p>
     <a href="/blog/article-3.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>ترند ضياء العوضي والطيبات — دروس في السوشيال ميديا وكيف تحلل الترند | Daoline Digital</h2>
     <p class="desc">درس عملي في تحليل الترند وكشف شبكات Botnet والـ CIB من خلال قصة ضياء العوضي — تعلم كيف تقرأ موجة الانتشار، تكشف المحتوى الفيروسي المصنوع، وتستفيد من الترندات في تسويقك.</p>
     <a href="/blog/029-trend-analysis-viral-content-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>إزاي تكتب محتوى يبيع من غير ما يتحول لإعلان مزعج؟ | Daoline Digital</h2>
     <p class="desc">معادلة عملية لكتابة محتوى بيعي يبني ثقة ويشرح القيمة ويقود العميل إلى خطوة واضحة بدون ضغط أو مبالغة.</p>
     <a href="/blog/033-content-that-sells-without-pushing-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>مراجعة المحتوى في 60 دقيقة: إزاي تعرف إيه اللي يستحق يتكرر؟ | Daoline Digital</h2>
     <p class="desc">دليل عملي من Daoline Digital لعمل Content Audit سريع، واكتشاف أفضل البوستات، وما يجب تطويره أو إيقافه قبل بناء خطة جديدة.</p>
     <a href="/blog/030-content-audit-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل Social SEO: إزاي الناس تلاقي محتواك على السوشيال ميديا | Daoline Digital</h2>
     <p class="desc">خطوات عملية لاختيار كلمات البحث وتحسين فرص ظهور المحتوى على TikTok وInstagram.</p>
     <a href="/blog/019-social-seo-strategy-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>قبل ما الأزمة تحصل: خطة Social Media Crisis من صفحة واحدة | Daoline Digital</h2>
     <p class="desc">خطة عملية لتصنيف أزمات السوشيال ميديا، وتحديد فريق القرار والرد الأول والمتابعة، بدل الارتباك أو الحذف العشوائي.</p>
     <a href="/blog/040-social-media-crisis-plan-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الضغطات موجودة والعميل بيختفي: أصلح الفجوة بين الإعلان والصفحة | Daoline Digital</h2>
     <p class="desc">دليل لتحسين التطابق بين إعلان السوشيال ميديا وصفحة الهبوط من حيث الوعد واللغة والدليل والسرعة والـCTA.</p>
     <a href="/blog/042-social-to-landing-page-match-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>إزاي تكتب هوك يوقف السكرول في 3 ثواني: الدليل الشامل 2026 | Daoline Digital</h2>
     <p class="desc">الدليل الشامل لكتابة هوكات توقف السكرول في 3 ثواني. أنواع الهوكات، علم النفس وراها، أمثلة عملية، ومعادلة الفيديو الفيروسي.</p>
     <a href="/blog/019-Social-Hook-2026-7.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الـ Community المخفية: ليه الكريتورز بيهربوا من الفيد العام؟ | Daoline Digital</h2>
-    <p class="desc">ليه الكريتورز الكبار بيبنوا مجتمعات مخفية — وإزاي تعملي زيهم في 2026؟</p>
+    <p class="desc">دليل عملي لاختيار قناة أو مجموعة خاصة، ودعوة الجمهور المناسب، وقياس مشاركة الأعضاء قبل التوسع.</p>
     <a href="/blog/025-private-social-media-community-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل تحديثات Meta 2026 | Daoline Digital</h2>
     <p class="desc">دليل عملي لأهم تحديثات Meta في 2026 وتأثيرها على المحتوى والإعلانات وإدارة حسابات السوشيال ميديا، مع خطوات واضحة للتطبيق.</p>
     <a href="/blog/016.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>أفضل 10 أدوات سوشيال ميديا مجانية للمبتدئين في 2026 | Daoline Digital</h2>
     <p class="desc">اكتشف أفضل 10 أدوات سوشيال ميديا مجانية في 2026. من Canva للتصميم، Buffer للجدولة، وCapCut للفيديو. كل الأدوات اللي محتاجها من Daoline Digital.</p>
     <a href="/blog/013-free-social-media-tools.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>كيف تكتب كابشن يجذب التفاعل في 2026؟ دليل خطوة بخطوة | Daoline Digital</h2>
     <p class="desc">تعلم كيف تكتب كابشن احترافي يجذب التفاعل ويحول المتابعين لعملاء في 2026. هياكل جاهزة، أمثلة حقيقية، وأسرار الـ Hook مع Daoline Digital.</p>
     <a href="/blog/014-writing-captions-hooks.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>تحديثات خوارزميات السوشيال ميديا 2026: أسرار الـ AI | Daoline Digital</h2>
     <p class="desc">دليل عملي من Daoline Digital يشرح تحديثات خوارزميات تيك توك وإنستجرام لعام 2026، وكيف تستخدم الـ Social SEO لمضاعفة وصولك الأورجانيك.</p>
     <a href="/blog/017.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>إدارة المجتمع مش ردود جاهزة: نظام يحوّل التعليقات لثقة | Daoline Digital</h2>
     <p class="desc">دليل عملي لإدارة التعليقات والرسائل وبناء مجتمع حول البراند من خلال سرعة الاستجابة ونبرة واضحة وتصنيف المحادثات.</p>
     <a href="/blog/038-community-management-system-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>20 برومبت للسوشيال ميديا: محتوى شهر في 3 ساعات | Daoline Digital</h2>
     <p class="desc">20 برومبت عربي جاهز لصناعة الكابشن والريلز والكاروسيل والإعلانات وتحليل الأداء، مع نظام 70/30 وخطة عملية لإنتاج محتوى شهر كامل.</p>
     <a href="/blog/045-20-golden-ai-prompts-social-media-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>5 أسباب خلّت المحتوى العربي يوصل لأمريكا وكندا — وإزاي تعمل زيه | Daoline Digital</h2>
     <p class="desc">المحتوى العربي قادر يوصل لأمريكا وكندا ويكسب 10 أضعاف — 5 أسباب موثّقة بمصادر حقيقية واستراتيجية بسيطة للوصول العالمي في 2026.</p>
     <a href="/blog/028-global-arabic-content-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>صوت البراند مش شوية كلمات: دليل عملي لبناء Brand Voice | Daoline Digital</h2>
     <p class="desc">طريقة عملية لبناء صوت براند ثابت بالعربي، مع محاور الشخصية وقواعد الكتابة وأمثلة تساعد فريق المحتوى والذكاء الاصطناعي.</p>
     <a href="/blog/032-brand-voice-guide-arabic-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>X (تويتر) في 2026: كيف تستغليه لرفع الـ Traffic على محتواكِ؟ | Daoline Digital</h2>
     <p class="desc">تحليل شامل لمنصة X في 2026 — كيف تبني حضور قوي على تويتر وتستخدمه كمحرك ترافيك حقيقي لمحتواكِ ومشروعك؟</p>
     <a href="/blog/026-twitter-x-traffic-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>تقرير السعادة العالمي 2026: السوشيال ميديا بتأذي مين بالظبط؟ | Daoline Digital</h2>
     <p class="desc">جامعة Oxford نشرت أكبر دراسة عالمية عن السوشيال ميديا والصحة النفسية. النتايج صادمة — وفيها فرصة كبيرة للكريتور العربي ما حدش بيتكلم فيها.</p>
     <a href="/blog/021-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>تسويق B2B مش بوستات: ابنِ نظام محتوى يجيب اجتماعات مبيعات | Daoline Digital</h2>
     <p class="desc">دليل عملي لبناء نظام محتوى B2B: تحديد صناع القرار، رحلة الثقة، أدوار المحتوى، الربط بالمبيعات، مؤشرات القياس، وخطة تنفيذ خلال 90 يومًا.</p>
     <a href="/blog/049-b2b-content-operating-system-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل الـ Social Media SEO في 2026 | Daoline Digital</h2>
     <p class="desc">كيف تتصدر نتائج البحث في تيك توك وإنستجرام؟ دليل شامل للأدوات والتكنيكات الحديثة لسنة 2026 مع دعاء سليط.</p>
     <a href="/blog/020-Social-Seo-2026-7.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>من فكرة واحدة إلى 12 قطعة محتوى: نظام Repurposing ذكي | Daoline Digital</h2>
     <p class="desc">نظام عملي لتحويل مقال أو فيديو أساسي إلى ريلز وكاروسيل ونشرة وأسئلة ومحتوى بيعي بدون نسخ ولصق أو تكرار ممل.</p>
     <a href="/blog/037-content-repurposing-system-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>ربط Google Search Console بـ GA4: اعرف كلمات البحث وصفحات الهبوط | Daoline Digital</h2>
     <p class="desc">شرح عملي لربط Search Console مع GA4 وقراءة استعلامات البحث وصفحات الهبوط بدون خلط بين الظهور والنقر والتفاعل والتحويل.</p>
     <a href="/blog/050-link-search-console-ga4-organic-queries.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>عصر الـ Attention Economy خلص — جه عصر المعنى | Daoline Digital</h2>
     <p class="desc">Ogilvy بتقول إن المنافسة مش على الـ Attention — على الـ Meaning. إزاي تبني محتوى بيغيّر حياة جمهورك في 2026 كـ Content Creator؟</p>
     <a href="/blog/027-meaning-economy-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>TikTok Shop هيتجاوز Target وCostco: ثورة السوشيال كوميرس 2026 | Daoline Digital</h2>
     <p class="desc">EMARKETER بتتوقع 23.4 مليار دولار مبيعات TikTok Shop في 2026 — أكبر من Target وCostco. إيه اللي بيعنيه ده للـ Content Creator العربي؟</p>
     <a href="/blog/024-article-uae-license.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>Content Strategy vs Posting: الفرق اللي محدش قالك عليه</h2>
     <p class="desc">ليه صفحات بتنشر كل يوم ومابتبيعش؟ السر في البوصلة اللي بتتحرك بيها. اكتشف الفرق الجوهري بين النشر العشوائي وبناء الاستراتيجية.</p>
     <a href="/blog/article-1.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>Meta بتغلق موقع Messenger في أبريل 2026.. إيه اللي هيتغير؟ | Daoline Digital</h2>
     <p class="desc">Meta أعلنت إغلاق موقع messenger.com في أبريل 2026. اعرف إيه اللي هيتغير، مين أكتر المتضررين، وإزاي تحافظ على محادثاتك مع Daoline Digital.</p>
     <a href="/blog/015.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل تجهيز الملعب: إزاي تحول بروفايلك لماكينة بيع؟ | Daoline Digital</h2>
     <p class="desc">اتعلم إزاي تظبط الـ Bio والـ Highlights وصورة البروفايل عشان تحول أي زائر لعميل مهتم في ثواني. دليل داولين الشامل لتجهيز الحساب.</p>
     <a href="/blog/article-6.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل الـ 3 ثواني: 50 خطاف (Hook) جاهز لنسخة 2026 | Daoline Digital</h2>
     <p class="desc">دليل عملي من Daoline Digital يضم أقوى الهوكات لصناع المحتوى في 2026، مع شرح نفسي وتسويقي وأمثلة تطبيقية تساعدك توقف السكرول وتزيد مبيعاتك.</p>
     <a href="/blog/018.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>Dashboard السوشيال ميديا: 8 مؤشرات تكفي لاتخاذ قرار | Daoline Digital</h2>
     <p class="desc">تعرف على أهم مؤشرات السوشيال ميديا للوعي والثقة والتحويل، وكيف تبني Dashboard مختصرة بدل تقارير ممتلئة بلا قرار.</p>
     <a href="/blog/041-social-media-kpi-dashboard-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الربح من محتوى فيسبوك: دليل عملي لصناع المحتوى | Daoline Digital</h2>
     <p class="desc">دليل عملي لفهم تحقيق الربح من محتوى فيسبوك، وأهمية المحتوى الأصلي ووقت المشاهدة والإحصاءات، مع خطة واضحة لتحسين الأهلية والأرباح.</p>
     <a href="/blog/044-facebook-content-monetization-guide-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>السوشيال ميديا للمبتدئين: من الصفر للاحترافية في 2026 | Daoline Digital</h2>
     <p class="desc">دليلك الشامل لفهم السوشيال ميديا من الصفر في 2026. تعلم أساسيات التسويق الإلكتروني، اختار المنصة الصح، وابدأ رحلتك نحو الاحترافية مع Daoline Digital.</p>
     <a href="/blog/012-beginner-social-media-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>هندسة المحتوي بذكاء دليل شامل 2026 | Daoline Digital</h2>
     <p class="desc">دليل شامل لهندسة المحتوى بذكاء 2026. تعلم التأسيس، فهم الجمهور، وتطبيق القوالب الجاهزة مع مدرسة Daoline Digital.</p>
     <a href="/blog/009-content-engineering-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>AEO في 2026: كيف يظهر محتواك في إجابات Google وChatGPT؟ | Daoline Digital</h2>
     <p class="desc">دليل تحسين محركات الإجابة AEO: اختيار الأسئلة، بناء إجابات قابلة للاقتباس، تقوية الكيان والثقة، وقياس الظهور القادم من أدوات الذكاء الاصطناعي.</p>
     <a href="/blog/051-aeo-answer-engine-optimization-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>خريطة محتوى رحلة العميل: ماذا تنشر قبل البيع وبعده؟ | Daoline Digital</h2>
     <p class="desc">تعلم بناء Content Map تربط كل منشور بمرحلة من رحلة العميل: الوعي، التفكير، القرار، وما بعد الشراء، مع أمثلة عملية.</p>
     <a href="/blog/031-customer-journey-content-map-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>خطة الهيمنة: إزاي تكسر الخوارزمية وتعمل Spread حقيقي؟</h2>
     <p class="desc">الخوارزمية اغيرت ولاسه بتشتغل بطريقة قديمة؟ تعرف إزاي تستغل التحديثات الجديدة في Social Media و Meta عشان توصل لنتائج حقيقية وأرقام صادمة في 2026؟</p>
     <a href="/blog/article-4.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>ليه فيديوهات UGC بتطلع مصطنعة؟ اكتب Brief يسيب مساحة للإنسان | Daoline Digital</h2>
     <p class="desc">طريقة كتابة UGC Brief يضمن الرسالة واللقطات الضرورية بدون تحويل صانع المحتوى إلى مذيع يقرأ نصًا جامدًا.</p>
     <a href="/blog/039-ugc-brief-that-works-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>تحديثات انستجرام سبتمبر 2026 - ريباند كامل و Autoscroll و 25 تأثير جديد | Daoline Digital</h2>
     <p class="desc">دليل شامل لتحديثات انستجرام سبتمبر 2026 - الريباند الجديد، ميزة Autoscroll للريلز، 25 تأثير جديد في Edits، Live Location و Nicknames في DMs.</p>
     <a href="/blog/019-Instagram-September-2026-Rebrand-Autoscroll-Edits.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الدليل الشامل لخوارزمية الانتباه 2026 | Daoline Digital</h2>
     <p class="desc">كيف تتصدر المشهد في 2026؟ دليل شامل من 1500 كلمة يشرح سيكولوجية الانتباه، الهوكات الفعالة، واستراتيجيات صناعة المحتوى مع دعاء سليط.</p>
     <a href="/blog/018-attention-algorithm-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>كيف تتصدر نتائج البحث على TikTok في 2026؟ | Daoline Digital</h2>
     <p class="desc">تعلم كيف تتصدر نتائج البحث على TikTok في 2026 باستخدام Local Feed وSEO. دليل عملي شامل لزيادة الظهور والمشاهدات وتحويل المتابعين إلى عملاء حقيقيين لشركتك.</p>
     <a href="/blog/011-tiktok-search-seo-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>كولاب إنستجرام: دليل إعداد البوست المشترك وقياس نتائجه | Daoline Digital</h2>
     <p class="desc">دليل Instagram Collab خطوة بخطوة: الفرق عن التاج، اختيار صاحب النشر، دعوة المتعاونين، أفضل الاستخدامات، الأخطاء، القياس، ورسالة جاهزة للكولاب.</p>
     <a href="/blog/048-instagram-collab-complete-guide-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>استخدم AI من غير ما صوتك يختفي: Workflow محتوى بشري | Daoline Digital</h2>
     <p class="desc">نظام عملي لاستخدام الذكاء الاصطناعي في البحث والتنظيم وإعادة الصياغة مع الحفاظ على الخبرة والصوت والمراجعة البشرية.</p>
     <a href="/blog/043-ai-human-content-workflow-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل المبتدئين: استراتيجية المحتوى الرقمي في 2026 (Playbook عملي)</h2>
     <p class="desc">كتيب مدروس للمبتدئين في السوشيال ميديا. تعلم التأسيس، فهم الجمهور، هندسة المحتوى، وتطبيق القوالب الجاهزة لتحقيق أهدافك في 2026.</p>
     <a href="/blog/article-8.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>5 تحديثات سوشيال ميديا تغيّر شغلك هذا الأسبوع | Daoline Digital</h2>
     <p class="desc">ملخص عملي لأهم تحديثات السوشيال ميديا: أتمتة واتساب، تعاونات إنستجرام، بودكاست ثريدز، تداول إكس، وتغييرات خصوصية أبل في أوروبا.</p>
     <a href="/blog/047-social-media-updates-september-18-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>دليل المبتدئين: استراتيجية المحتوى الرقمي في 2026 (Playbook عملي)</h2>
     <p class="desc">كتيب مدروس للمبتدئين في السوشيال ميديا. تعلم التأسيس، فهم الجمهور، هندسة المحتوى، وتطبيق القوالب الجاهزة لتحقيق أهدافك في 2026.</p>
     <a href="/blog/article-5.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>هل مات الهاشتاج في 2026؟ الحقيقة العملية | Daoline</h2>
     <p class="desc">هل الهاشتاج مات فعلًا؟ دليل عملي يشرح دور الهاشتاج في 2026 على إنستجرام وتيك توك وفيسبوك ويوتيوب، وما الذي يصنع الوصول بدلًا منه.</p>
     <a href="/blog/046-hashtag-is-dead-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>مشاهدات الريلز مش كفاية: افهم Retention قبل ما تحكم | Daoline Digital</h2>
     <p class="desc">شرح عملي لمؤشرات الاحتفاظ في الفيديو القصير وكيف تطور أول ثوانٍ والإيقاع والنهاية بدل مطاردة المشاهدات فقط.</p>
     <a href="/blog/036-reels-retention-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الإعلان شغال ومفيش مبيعات: شجرة تشخيص Meta Ads | Daoline Digital</h2>
     <p class="desc">دليل تشخيص عملي لحملات Meta Ads يربط CPM وCTR وCPC والتحويلات بالرسالة والكرياتيف والعرض وصفحة الهبوط.</p>
     <a href="/blog/034-meta-ads-diagnosis-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>اختبار الكرياتيف بدون حرق الميزانية: نظام 3×3 عملي | Daoline Digital</h2>
     <p class="desc">Framework بسيط لاختبار Hooks وزوايا وعروض الإعلانات بطريقة منظمة تساعدك تعرف سبب النجاح بدل تبديل التصميمات عشوائيًا.</p>
     <a href="/blog/035-creative-testing-framework-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>إزاي تحسب ميزانية إعلاناتك من غير ما تخسر؟ (دليل 2026) | Daoline Digital</h2>
     <p class="desc">اتعلم إزاي تحسب ميزانية الإعلانات بتاعتك بدون خسارة في 2026. شرح بسيط للـ ROAS وتكلفة العميل ونقطة التعادل مع أمثلة عملية وجداول حسابية.</p>
     <a href="/blog/010-meta-ad-budget-calculator-2026.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الدليل الشامل لنظام الهوكات والسرد | Content Playbook</h2>
     <p class="desc">دليل عملي لبناء الهوكات والسرد في محتوى السوشيال ميديا، مع قوالب وأمثلة تساعدك على جذب الانتباه وتحويل الفكرة إلى محتوى أقوى.</p>
     <a href="/blog/article-2.html" class="btn">اقرأ المقال ←</a>
   </article>
-  <article class="card">
+  <article class="card" lang="ar" dir="rtl">
     <h2>الـ AI Slop قتل ثقة الجمهور: إزاي تنجح كـ Content Creator في 2026 | Daoline Digital</h2>
     <p class="desc">63% من المستخدمين بيتجنبوا المحتوى المصنوع بالـ AI. دليل شامل للـ Content Creators: إزاي تستخدمي الـ AI بذكاء وتحافظي على صوتك الأصيل في 2026.</p>
     <a href="/blog/019-Ai-slop-2026-7.html" class="btn">اقرأ المقال ←</a>
   </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>B2B Content Operating System: Turn Expertise Into Pipeline | Daoline</h2>
+    <p class="desc">Build a B2B content operating system that maps buying committees, creates trust, supports sales, measures intent, and turns expertise into qualified pipeline.</p>
+    <a href="/en/b2b-content-operating-system-2026.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>UTM Tracking for Social Media: A Clean GA4 Naming Guide | Daoline Digital</h2>
+    <p class="desc">Build consistent UTM links for social campaigns, test them, and read source, medium, campaign, and content performance correctly in GA4.</p>
+    <a href="/en/utm-tracking-social-media-ga4-guide.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>Link Search Console to GA4: Find Organic Queries and Landing Pages | Daoline Digital</h2>
+    <p class="desc">A practical guide to connect Search Console and GA4, read organic queries and landing pages, and turn impressions, clicks, engagement, and conversions into decisions.</p>
+    <a href="/en/search-console-ga4-organic-queries-guide.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>Social Media SEO: Make Your Content Discoverable in 2026 | Daoline</h2>
+    <p class="desc">Learn a 7-step social media SEO workflow for TikTok, Instagram, YouTube, and Google, with keyword research tools, examples, and a practical checklist.</p>
+    <a href="/en/030-social-media-seo-discoverable-2026.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>Content Strategy vs. Posting: The Difference Nobody Told You About | Daoline Digital</h2>
+    <p class="desc">Why do some pages post every day and never sell, while others post once and change everything? The secret isn</p>
+    <a href="/en/content-strategy-vs-posting.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>How to Write a 3-Second Scroll-Stopping Hook | Daoline Digital</h2>
+    <p class="desc">The ultimate guide to writing scroll-stopping hooks in 3 seconds. Discover hook types, the psychology behind them, practical examples, and the viral video formula.</p>
+    <a href="/en/how-to-write-a-scroll-stopping-hook.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>Answer Engine Optimization (AEO) for Small Businesses in 2026 | Daoline Digital</h2>
+    <p class="desc">A practical AEO guide to structure trustworthy, quotable answers for Google AI features and AI assistants without abandoning SEO fundamentals.</p>
+    <a href="/en/answer-engine-optimization-small-business-2026.html" class="btn">Read the article →</a>
+  </article>
+  <article class="card" lang="en" dir="ltr">
+    <h2>LinkedIn SEO in 2026: Make B2B Expertise Discoverable | Daoline Digital</h2>
+    <p class="desc">A practical LinkedIn SEO system for keyword research, profile positioning, search-friendly posts, topic clusters, distribution, and measurable website traffic.</p>
+    <a href="/en/linkedin-seo-ai-visibility-2026.html" class="btn">Read the article →</a>
+  </article>
 <!-- ARTICLES_STATIC_END -->
 </div>
+
+<section class="seo-intro" aria-label="عن مكتبة Daoline Digital">
+  <p>مكتبة Daoline Digital مساحة عملية بالعربي والإنجليزي لأصحاب المشروعات والمسوقين وصناع المحتوى. ستجد هنا شروحات تساعدك على بناء استراتيجية محتوى، تحسين ظهور البراند في البحث، قراءة مؤشرات الأداء، وتشخيص حملات السوشيال ميديا قبل زيادة الميزانية.</p>
+  <p>كل مقال يركز على سؤال واضح أو مشكلة حقيقية، ويقدم أمثلة وخطوات قابلة للتطبيق بدل النصائح العامة. ابدأ بالموضوع الأقرب لتحديك الحالي، ثم انتقل إلى المقالات المرتبطة لبناء صورة متكاملة عن المحتوى والإعلانات والنمو الرقمي.</p>
+</section>
 
 <footer>
 © Daoline Digital
@@ -657,105 +715,83 @@ footer {
 </div>
 
 <script>
-async function loadArticles() {
-  const container = document.getElementById("articles");
-
-  try {
-    const res = await fetch("/blog/articles.json?v=" + Date.now());
-
-    if (!res.ok) {
-      throw new Error("articles.json not found");
-    }
-
-    const articles = await res.json();
-
-    if (!Array.isArray(articles) || articles.length === 0) {
-      container.innerHTML = `
-        <div class="error-box">
-          لا توجد مقالات متاحة حاليًا.
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = "";
-
-    articles.forEach(article => {
-      const title = article.title || "مقال من Daoline Digital";
-      const desc = article.desc || "مقال جديد من مكتبة Daoline Digital.";
-      const link = article.link || "#";
-
-      const card = document.createElement("div");
-      card.className = "card";
-
-      card.innerHTML = `
-        <h2>${escapeHTML(title)}</h2>
-        <p class="desc">${escapeHTML(desc)}</p>
-        <a href="/blog/${encodeURIComponent(link)}" class="btn">
-          اقرأ المقال ←
-        </a>
-      `;
-
-      container.appendChild(card);
-    });
-
-    filterArticles();
-
-  } catch (error) {
-    container.innerHTML = `
-      <div class="error-box">
-        <h2>في مشكلة في تحميل المقالات</h2>
-        <p>
-          تأكدي إن ملف
-          <b>articles.json</b>
-          اتولد داخل فولدر
-          <b>blog</b>
-          بعد تشغيل GitHub Action.
-        </p>
-      </div>
-    `;
-
-    console.error(error);
-  }
-}
-
-function escapeHTML(str) {
-  return String(str || "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-loadArticles();
-
 const searchInput = document.getElementById("library-search");
 const searchStatus = document.getElementById("search-status");
-
 const languageSelect = document.getElementById("library-language");
-function filterArticles() {
-  const language = languageSelect?.value || "";
-  const query = (searchInput?.value || "").trim().toLocaleLowerCase("ar");
-  const cards = [...document.querySelectorAll("#articles .card")];
-  let visible = 0;
+const articleList = document.getElementById("articles");
+const initialLanguage = new URLSearchParams(location.search).get("lang");
+if (initialLanguage === "ar" || initialLanguage === "en") languageSelect.value = initialLanguage;
 
-  cards.forEach(card => {
-    const heading = card.querySelector("h2")?.textContent || "";
-    const cardLanguage = /[\u0600-\u06ff]/.test(heading) ? "ar" : "en";
-    card.lang = cardLanguage;
-    card.dir = cardLanguage === "en" ? "ltr" : "rtl";
-    const matches = (!language || language === cardLanguage) && (!query || card.textContent.toLocaleLowerCase("ar").includes(query));
-    card.hidden = !matches;
-    if (matches) visible += 1;
-  });
-
-  searchStatus.textContent = (query || language) ? `${visible} مقال مطابق` : "";
+function searchText(value) {
+  return String(value ?? "").normalize("NFKC").toLocaleLowerCase("ar").replace(/\s+/g, " ").trim();
 }
 
-searchInput?.addEventListener("input", filterArticles);
-languageSelect?.addEventListener("change", filterArticles);
+function filterArticles() {
+  const query = searchText(searchInput.value);
+  const language = languageSelect.value;
+  let visible = 0;
+  articleList.querySelectorAll(".card").forEach(card => {
+    const details = card.querySelector("h2").textContent + " " + card.querySelector(".desc").textContent;
+    const matches = (!language || card.lang === language) && (!query || searchText(details).includes(query));
+    card.hidden = !matches;
+    if (matches) visible++;
+  });
+  searchStatus.textContent = (language || query)
+    ? (visible ? `${visible} نتيجة` : "مفيش مقالات مطابقة. جرّبي كلمة تانية أو اختاري كل اللغات.")
+    : "";
+}
+
+function articlePath(href) {
+  try { return decodeURIComponent(new URL(href, location.origin).pathname); }
+  catch { return ""; }
+}
+
+async function loadArticles() {
+  const feeds = await Promise.allSettled([
+    { folder: "/blog/", url: "/blog/articles.json" },
+    { folder: "/en/", url: "/en/articles_en.json" },
+  ].map(async feed => {
+    const response = await fetch(feed.url, { cache: "no-cache" });
+    if (!response.ok) return null;
+    const items = await response.json();
+    return Array.isArray(items) ? { ...feed, items } : null;
+  }));
+  const known = new Set([...articleList.querySelectorAll(".card a[href]")].map(link => articlePath(link.href)));
+  for (const feed of feeds) {
+    if (feed.status !== "fulfilled" || !feed.value) continue;
+    const { folder, items } = feed.value;
+    for (const item of items) {
+      if (typeof item?.link !== "string" || !/^[^/\\?#]+\.html$/i.test(item.link) || item.link === "index.html") continue;
+      if (typeof item.title !== "string" || !item.title.trim()) continue;
+      const href = folder + encodeURIComponent(item.link);
+      if (known.has(articlePath(href))) continue;
+      const english = folder === "/en/" || item.lang === "en" ||
+        (item.lang !== "ar" && !/\p{Script=Arabic}/u.test(item.title + (item.desc || "")));
+      const card = document.createElement("article");
+      card.className = "card";
+      card.lang = english ? "en" : "ar";
+      card.dir = english ? "ltr" : "rtl";
+      const title = document.createElement("h2");
+      title.textContent = item.title;
+      const desc = document.createElement("p");
+      desc.className = "desc";
+      desc.textContent = typeof item.desc === "string" ? item.desc : "";
+      const link = document.createElement("a");
+      link.className = "btn";
+      link.href = href;
+      link.textContent = english ? "Read the article →" : "اقرأ المقال ←";
+      card.append(title, desc, link);
+      articleList.append(card);
+      known.add(articlePath(href));
+    }
+  }
+  filterArticles();
+}
+
+searchInput.addEventListener("input", filterArticles);
+languageSelect.addEventListener("change", filterArticles);
 filterArticles();
+loadArticles();
 
 window.addEventListener("scroll", function () {
   const widget = document.getElementById("float-widget");
