@@ -35,19 +35,26 @@ function escapeHTML(value = '') {
     .replaceAll("'", '&#039;');
 }
 
-async function renderStaticIndex(items) {
+async function renderStaticIndex(item, lang) {
   const pagePath = 'blog/index.html';
-  let page = await fs.readFile(pagePath, 'utf8');
-  const cards = items.map(item => `  <article class="card">
+  const page = await fs.readFile(pagePath, 'utf8');
+  const href = `/blog/${encodeURIComponent(item.link)}`;
+  const isEnglish = lang === 'en';
+  const card = `  <article class="card" lang="${lang}" dir="${isEnglish ? 'ltr' : 'rtl'}">
     <h2>${escapeHTML(item.title || 'مقال من Daoline Digital')}</h2>
     <p class="desc">${escapeHTML(item.desc || 'مقال جديد من مكتبة Daoline Digital.')}</p>
-    <a href="/blog/${encodeURIComponent(item.link || '')}" class="btn">اقرأ المقال ←</a>
-  </article>`).join('\n');
-  const block = `<!-- ARTICLES_STATIC_START -->\n${cards}\n<!-- ARTICLES_STATIC_END -->`;
-  const pattern = /<!-- ARTICLES_STATIC_START -->[\s\S]*?<!-- ARTICLES_STATIC_END -->/;
+    <a href="${href}" class="btn">${isEnglish ? 'Read the article →' : 'اقرأ المقال ←'}</a>
+  </article>`;
+  const pattern = /(<!-- ARTICLES_STATIC_START -->)([\s\S]*?)(<!-- ARTICLES_STATIC_END -->)/;
   if (!pattern.test(page)) throw new Error('Static article markers are missing from blog/index.html');
-  page = page.replace(pattern, block);
-  await fs.writeFile(pagePath, page);
+  const updated = page.replace(pattern, (_, start, cards, end) => {
+    // Keep curated cards and their language attributes, including the /en/ links.
+    if (cards.includes(`href="${href}"`) || cards.includes(`href="/blog/${escapeHTML(item.link)}"`)) {
+      return start + cards + end;
+    }
+    return `${start}\n${card}${cards}${end}`;
+  });
+  if (updated !== page) await fs.writeFile(pagePath, updated);
 }
 
 async function ensureSitemapEntry(articleFile) {
@@ -81,6 +88,8 @@ if (!articlePath || !/^blog\/[^/]+\.html$/.test(articlePath)) {
 const html = await fs.readFile(articlePath, 'utf8');
 const title = decodeHtml(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? 'مقال من Daoline Digital');
 const desc = extractMeta(html, 'description') || 'مقال جديد من مكتبة Daoline Digital.';
+const pageLanguage = html.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1] || '';
+const lang = /^en(?:-|$)/i.test(pageLanguage) ? 'en' : 'ar';
 const link = path.basename(articlePath);
 const numberMatch = link.match(/^(\d+)/);
 const number = numberMatch ? Number(numberMatch[1]) : 0;
@@ -90,6 +99,6 @@ const current = JSON.parse(await fs.readFile(indexPath, 'utf8'));
 const entry = { title, desc, link, number };
 const updated = [entry, ...current.filter(item => item.link !== link)];
 await fs.writeFile(indexPath, `${JSON.stringify(updated, null, 2)}\n`);
-await renderStaticIndex(updated);
+await renderStaticIndex(entry, lang);
 await ensureSitemapEntry(articlePath);
 console.log(JSON.stringify(entry));

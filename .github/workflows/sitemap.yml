@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 << 'PY'
           from pathlib import Path
-          from urllib.parse import quote
+          from urllib.parse import quote, unquote
           import re
           import subprocess
 
@@ -53,8 +53,10 @@ jobs:
                   return False
 
               canonical = re.search(r'<link\s+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', html, re.I)
-              expected = BASE + "/" + quote(file.as_posix())
-              if canonical and canonical.group(1).rstrip("/") != expected.rstrip("/"):
+              # Arabic (and other non-ASCII) paths may be written literally
+              # in a canonical tag, while sitemap URLs are percent-encoded.
+              expected = BASE + "/" + file.as_posix()
+              if canonical and unquote(canonical.group(1)).rstrip("/") != expected.rstrip("/"):
                   return False
 
               return True
